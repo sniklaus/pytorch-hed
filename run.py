@@ -91,7 +91,7 @@ class Network(torch.nn.Module):
             torch.nn.Sigmoid()
         )
 
-        self.load_state_dict({ strKey.replace('module', 'net'): tenWeight for strKey, tenWeight in torch.hub.load_state_dict_from_url(url='http://content.sniklaus.com/github/pytorch-hed/network-' + args_strModel + '.pytorch', file_name='hed-' + args_strModel).items() })
+        self.load_state_dict({ strKey.replace('module', 'net'): tenWeight for strKey, tenWeight in torch.hub.load_state_dict_from_url(url='https://content.sniklaus.com/github/pytorch-hed/network-' + args_strModel + '.pytorch', file_name='hed-' + args_strModel, weights_only=True).items() })
     # end
 
     def forward(self, tenInput):
@@ -143,7 +143,7 @@ def estimate(tenInput):
 ##########################################################
 
 if __name__ == '__main__':
-    tenInput = torch.FloatTensor(numpy.ascontiguousarray(numpy.array(PIL.Image.open(args_strIn))[:, :, ::-1].transpose(2, 0, 1).astype(numpy.float32) * (1.0 / 255.0)))
+    tenInput = torch.FloatTensor(numpy.ascontiguousarray(numpy.array(PIL.Image.open(args_strIn).convert('RGB'))[:, :, ::-1].transpose(2, 0, 1).astype(numpy.float32) * (1.0 / 255.0)))
 
     tenOutput = estimate(tenInput)
 
